@@ -818,6 +818,24 @@
       .char-screen .detail-graphic.char-photo{height:auto;width:min(100%,260px);max-width:none;justify-self:center}
       .char-info .detail-content{overflow:visible;padding-right:0}
     }
+
+    /* PC 가독성: 작은 글씨 전체 확대 (모바일은 그대로) */
+    @media(min-width:761px){
+      .smallcap,.eyebrow,.section-heading .section-top,.section-heading .section-next,.card-bottom .record-num,.footer-right,.filter-btn,.result-line,.detail-breadcrumb,.detail-index,.detail-tab,.info-row .key,.teaser-label,.teaser-box small,.update-hero-sub,.up-headline p,.lane-head span,.roadmap-foot,.preview-meta,.detail-graphic .graphic-caption,.lightbox .lb-count{font-size:13px}
+      .main-nav a,.search-box input,.feed-date,.notice,.action-solid,.action-outline,.teaser-copy,.feed-description,.lane-card p,.lane-empty,.updates-disclaimer{font-size:14px}
+      .sub-hero p,.roadmap-intro,.no-results,.gallery-empty,.detail-content p,.char-info .detail-content p,.info-row{font-size:15px}
+      .poster-top,.poster-stamp,.card-bottom p,.portrait-tag,.portrait-footer .sub,.footer-sub,.detail-tags span,.linked-card small,.feed-category,.feed-file,.lane-card .lane-code,.hero-footnote,.manifesto .aside{font-size:12px}
+      .nav-new{font-size:10px}
+      .main-nav .nav-num{font-size:11px;color:#8a8a8d}
+      .live-indicator{font-size:12px}
+      .brand-text{font-size:16px}
+      .top-index{font-size:13px}
+      .preview-info-kicker,.preview-info-detail,.preview-open-note,.preview-cover-empty .placeholder-label{font-size:10px}
+      .preview-info-en,.preview-open-btn,.preview-caption,.preview-data{font-size:11px}
+      .preview-info-copy{font-size:12px}
+      .card-bottom h3{font-size:18px}
+      .detail-tags span{padding:7px 11px}
+    }
   </style>
 </head>
 <body>
