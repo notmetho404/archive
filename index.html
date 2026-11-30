@@ -851,6 +851,20 @@
       .updates-teaser-inner{padding-top:30px;padding-bottom:30px;align-items:stretch}
       .teaser-box{min-height:0;padding:16px 18px;gap:26px}
     }
+
+    /* 프로필 페이지 */
+    .profile-wrap{max-width:var(--max);margin:auto;padding:56px clamp(20px,4.4vw,70px) 90px}
+    .profile-grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+    .profile-photo{aspect-ratio:1;border:1px solid #777;background:#19191b;overflow:hidden;display:grid;place-items:center}
+    .profile-photo span{font:900 120px var(--sans);color:#ffffff2b}
+    .profile-photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .profile-name{font:900 clamp(38px,5vw,72px)/1.1 var(--ko);letter-spacing:-.08em;margin:14px 0 14px;word-break:keep-all}
+    .profile-intro{font:16px/1.9 var(--ko);color:#cfcdce;margin:0 0 24px;white-space:pre-line;word-break:keep-all;max-width:640px}
+    .profile-info .info-table{margin:0 0 24px;max-width:720px}
+    .profile-info .info-row a{color:#eee;border-bottom:1px solid #777}.profile-info .info-row a:hover{color:var(--red);border-color:var(--red)}
+    .profile-bio{font:15px/2 var(--ko);color:#b7b7b9;white-space:pre-line;word-break:keep-all;max-width:720px;margin:0 0 24px}
+    .profile-info .notice{max-width:720px;font-size:14px}
+    @media(max-width:760px){.profile-wrap{padding:32px 20px 60px}.profile-grid{grid-template-columns:1fr}.profile-photo{max-width:260px}}
   </style>
 </head>
 <body>
@@ -865,6 +879,7 @@
         <a href="#works" data-nav="works"><span class="nav-num">02</span> WORKS</a>
         <a href="#characters" data-nav="characters"><span class="nav-num">03</span> CHARACTERS</a>
         <a href="#updates" data-nav="updates"><span class="nav-num">04</span> UPDATES <span class="nav-new">NEW</span></a>
+        <a href="#profile" data-nav="profile"><span class="nav-num">05</span> PROFILE</a>
       </nav>
       <div class="top-actions">
         <span class="live-indicator"><i class="live-dot"></i> PUBLIC ACCESS</span>
@@ -948,10 +963,13 @@
       </section>
     </main>
 
+    <main id="page-profile" class="page">
+      <div class="top-index"><span>SYSTEM / PROFILE / 05</span><span>ACCESS LEVEL: PUBLIC / CREATOR RECORD</span></div>
+      <section class="profile-wrap" id="profile-root"></section>
+    </main>
+
     <main id="page-detail" class="page detail-page"><div class="detail-frame"><div class="detail-breadcrumb" id="detail-breadcrumb"></div><div id="detail-root"></div></div></main>
 
-
-    <footer class="footer"><div class="footer-inner"><div><div class="smallcap text-red">EVERY STORY HAS A FILE. / EST. 2026</div><div class="footer-name">ARCHIVE.OS</div><div class="footer-sub" id="footer-sub"></div></div><div class="footer-right"><a href="#home">TOP ↑</a><a href="#works">WORKS ↗</a><a href="#characters">PEOPLE ↗</a><a href="#updates">UPDATES ↗</a></div></div></footer>
   </div>
   <script>
   (()=>{
@@ -1151,10 +1169,23 @@
       const [works,characters,updates,profile,roadmap,gallery]=await Promise.all(['works','characters','updates','profile','roadmap','gallery'].map(get));
       if(!listOf(works)){$('#featured-work-grid').innerHTML='<div class="no-results">데이터를 불러오지 못했습니다.</div>';return}
       data=adapt({works,characters,updates,profile,roadmap,gallery});
-      const p=data.profile;$('#footer-sub').innerHTML=(safeImg(p.image)?`<img src="${esc(safeImg(p.image))}" alt="">`:'')+`<span>${esc([p.name,p.intro].filter(Boolean).join(' — ')||'PERSONAL CREATIVE ARCHIVE')}</span>`;
       renderAll();route();
     }
-    function renderAll(){drawFilters();renderHome();renderWorkList();renderCharacterList();renderUpdates()}
+    function renderProfile(){
+      const p=data.profile||{},root=$('#profile-root');if(!root)return;
+      const img=safeImg(p.image);
+      const urls=String(p.links||'').split(/[\s,]+/).map(safeUrl).filter(Boolean);
+      const contact=String(p.contact||'').trim();
+      const cu=safeUrl(contact);
+      const rows=[
+        p.platform&&['PLATFORM',esc(p.platform)],
+        contact&&['CONTACT',cu?`<a href="${esc(cu)}" target="_blank" rel="noopener noreferrer">${esc(contact)}</a>`:esc(contact)],
+        urls.length&&['LINKS',urls.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\//,'').replace(/\/$/,''))} ↗</a>`).join('<br>')]
+      ].filter(Boolean);
+      const notice=String(p.notice||'').split('\n').map(x=>x.trim()).filter(Boolean);
+      root.innerHTML=`<div class="profile-grid"><div class="profile-photo">${img?`<img src="${esc(img)}" alt="${esc(p.name||'프로필')}">`:`<span>${esc(String(p.name||'?').slice(0,1))}</span>`}</div><div class="profile-info"><div class="detail-index">[ CREATOR / PROFILE ] — ACCESS GRANTED</div><h1 class="profile-name">${esc(p.name||'PERSONAL CREATIVE ARCHIVE')}</h1>${p.intro?`<p class="profile-intro">${esc(p.intro)}</p>`:''}${rows.length?`<div class="info-table">${rows.map(([k,v])=>`<div class="info-row"><span class="key">${k}</span><span>${v}</span></div>`).join('')}</div>`:''}${p.bio?`<p class="profile-bio">${esc(p.bio)}</p>`:''}${notice.length?`<div class="notice">${notice.map(esc).join('<br>')}</div>`:''}</div></div>`;
+    }
+    function renderAll(){drawFilters();renderHome();renderWorkList();renderCharacterList();renderUpdates();renderProfile()}
     function route(){
       const parts=decodeURIComponent(location.hash.slice(1)||'home').split('/');const base=parts[0];
       $$('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${parts[1]&&['works','characters'].includes(base)?'detail':base}`));
@@ -1162,7 +1193,7 @@
       $$('.main-nav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===base));
       if(parts[1]&&['works','characters'].includes(base)){renderDetail(base,parts[1])}
       $('#nav').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false');
-      const label=base==='home'?'HOME':base==='works'?'WORKS':base==='characters'?'CHARACTERS':base==='updates'?'UPDATES':'ARCHIVE';document.title=`${label} / ARCHIVE.OS`;
+      const label=base==='home'?'HOME':base==='works'?'WORKS':base==='characters'?'CHARACTERS':base==='updates'?'UPDATES':base==='profile'?'PROFILE':'ARCHIVE';document.title=`${label} / ARCHIVE.OS`;
       window.scrollTo({top:0,behavior:'instant'});
     }
     window.addEventListener('hashchange',route);loadPublishedData();
