@@ -791,6 +791,28 @@
     .lightbox .lb-close{top:14px;right:14px}.lightbox .lb-prev{left:14px;top:50%;transform:translateY(-50%)}.lightbox .lb-next{right:14px;top:50%;transform:translateY(-50%)}
     .lightbox .lb-count{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:11px var(--mono);color:#ccc;letter-spacing:.08em}
     body.lb-lock{overflow:hidden}
+
+    /* 캐릭터 상세: 첫 화면에 사진 + 정보 + 상세를 모두 담는다 (갤러리는 스크롤 아래) */
+    .char-screen{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,3.5vw,56px);align-items:stretch;height:calc(100vh - 150px);min-height:440px;max-height:880px;padding:24px 0 28px}
+    .char-screen .detail-graphic.char-photo{height:100%;width:auto;aspect-ratio:832/1216;max-width:44vw;justify-self:start}
+    .char-info{display:flex;flex-direction:column;min-width:0;min-height:0}
+    .char-info .detail-title{font-size:clamp(32px,3.8vw,56px);margin:10px 0 6px;line-height:1.1}
+    .char-info .detail-en{font-size:clamp(18px,2.1vw,30px);margin:0 0 14px}
+    .char-links{margin:0 0 18px}
+    .char-info .detail-sections{flex:1;min-height:0;display:flex;flex-direction:column;border-top:1px solid #666}
+    .char-info .detail-tab{min-height:42px;min-width:110px}
+    .char-info .detail-content{flex:1;min-height:0;overflow-y:auto;padding:22px 18px 8px 0;scrollbar-width:thin;scrollbar-color:#555 transparent}
+    .char-info .detail-content h2{font-size:clamp(22px,2.3vw,32px);margin:0 0 12px}
+    .char-info .detail-content p{font-size:13px;line-height:1.9;max-width:none}
+    .char-info .info-table{margin-top:14px}
+    .char-gallery{border-top:1px solid #666;padding:42px 0 20px}
+    .char-gallery h2{font-size:clamp(28px,3.6vw,46px);letter-spacing:-.07em;margin:8px 0 6px}
+    .gallery-empty{font:13px var(--ko);color:#999}
+    @media(max-width:760px){
+      .char-screen{grid-template-columns:1fr;height:auto;max-height:none;min-height:0;gap:22px;padding:22px 0}
+      .char-screen .detail-graphic.char-photo{height:auto;width:min(100%,260px);max-width:none;justify-self:center}
+      .char-info .detail-content{overflow:visible;padding-right:0}
+    }
   </style>
 </head>
 <body>
@@ -984,6 +1006,13 @@
       const label=kind==='works'?'WORKS':'CHARACTERS';
       const title=w?w.title:c.name;const en=w?w.en:c.roman;const accent=w?w.accent:c.accent;const mark=w?w.mark:c.mark;
       $('#detail-breadcrumb').innerHTML=`<a href="#home">HOME</a><span>/</span><a href="#${kind}">${label}</a><span>/</span><span>${esc(title)}</span>`;
+      if(c){
+        const wk=workById(c.workId);
+        $('#detail-root').innerHTML=`<div class="char-screen"><div class="detail-graphic char-photo" style="--accent:${esc(accent)}">${item.image?`<img class="detail-photo" src="${esc(item.image)}" alt="${esc(title)}">`:''}<span class="big-code">${esc(mark)}</span><span class="graphic-caption">ARCHIVE RECORD / ${esc(item.number)}<br>GRAPHIC PREVIEW</span><span class="graphic-bottom">${esc(en)}</span></div><div class="char-info"><div class="detail-index">[ ${label} / FILE ${esc(item.number)} ] — ACCESS GRANTED</div><h1 class="detail-title">${esc(title)}</h1><div class="detail-en">${esc(en)}</div><div class="platform-links char-links"><a href="#${kind}" class="action-outline">← BACK TO ${label}</a>${wk?`<a class="action-solid" href="#works/${esc(c.workId)}">${esc(wk.title)} <span>↗</span></a>`:''}</div><section class="detail-sections"><div class="detail-tablist" role="tablist" aria-label="파일 상세 항목"><button class="detail-tab active" data-detail-tab="OVERVIEW" role="tab" aria-selected="true">01 / OVERVIEW</button><button class="detail-tab" data-detail-tab="WORLD" role="tab" aria-selected="false">02 / PROFILE</button></div><div class="detail-content" id="detail-content" role="tabpanel"></div></section></div></div><section class="char-gallery" aria-label="갤러리"><div class="detail-index">[ ASSET GALLERY ]</div><h2>GALLERY</h2><div id="char-gallery-body"></div></section>`;
+        $$('.detail-tab').forEach(btn=>btn.addEventListener('click',()=>{currentDetail.tab=btn.dataset.detailTab;$$('.detail-tab').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-selected',String(b===btn))});renderDetailTab()}));
+        renderDetailTab();renderCharGallery(c);
+        return;
+      }
       $('#detail-root').innerHTML=`<div class="detail-hero"><div><div class="detail-index">[ ${label} / FILE ${esc(item.number)} ] — ACCESS GRANTED</div><h1 class="detail-title">${esc(title)}</h1><div class="detail-en">${esc(w?(w.releaseDate?'RELEASE '+w.releaseDate:''):en)}</div><p class="detail-description">${esc(w?w.description:c.description)}</p><div class="detail-tags">${(w?[...w.genres,...w.tags]:[c.subtitle,c.roman]).filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</div>${w?platformLinks(w)+`<a href="#${kind}" class="action-outline" style="margin-top:12px">← BACK TO ${label}</a>`:`<div class="platform-links" style="margin-top:12px"><a href="#${kind}" class="action-outline">← BACK TO ${label}</a>${workById(c.workId)?`<a class="action-solid" href="#works/${esc(c.workId)}">${esc(workById(c.workId).title)} <span>↗</span></a>`:''}</div>`}</div><div class="detail-graphic" style="--accent:${esc(accent)}">${item.image?`<img class="detail-photo" src="${esc(item.image)}" alt="${esc(title)}">`:''}<span class="big-code">${esc(mark)}</span><span class="graphic-caption">ARCHIVE RECORD / ${esc(item.number)}<br>GRAPHIC PREVIEW</span><span class="graphic-bottom">${esc(en)}</span></div></div><section class="detail-sections"><div class="detail-tablist" role="tablist" aria-label="파일 상세 항목"><button class="detail-tab active" data-detail-tab="OVERVIEW" role="tab" aria-selected="true">01 / OVERVIEW</button>${w?'<button class="detail-tab" data-detail-tab="LINKS" role="tab" aria-selected="false">02 / CHARACTERS</button>':'<button class="detail-tab" data-detail-tab="WORLD" role="tab" aria-selected="false">02 / PROFILE</button><button class="detail-tab" data-detail-tab="ASSETS" role="tab" aria-selected="false">03 / GALLERY</button>'}</div><div class="detail-content" id="detail-content" role="tabpanel"></div></section>`;
       $$('.detail-tab').forEach(btn=>btn.addEventListener('click',()=>{currentDetail.tab=btn.dataset.detailTab;$$('.detail-tab').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-selected',String(b===btn))});renderDetailTab()}));
       renderDetailTab();
@@ -1021,20 +1050,22 @@
     lb.addEventListener('click',e=>{if(e.target.closest('.lb-prev')){lbStep(-1)}else if(e.target.closest('.lb-next')){lbStep(1)}else if(e.target!==lbImg){lbClose()}});
     document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape'){lbClose()}else if(e.key==='ArrowLeft'&&lbList.length>1){lbStep(-1)}else if(e.key==='ArrowRight'&&lbList.length>1){lbStep(1)}});
     document.addEventListener('click',e=>{const a=e.target.closest('.gallery-item');if(!a)return;e.preventDefault();const all=[...document.querySelectorAll('.gallery-item')];lbOpen(all.map(x=>x.getAttribute('href')),all.indexOf(a),a)});
+    function renderCharGallery(c){
+      const host=$('#char-gallery-body');if(!host)return;const cid=c.id;
+      const draw=g=>{if(currentDetail.kind!=='characters'||currentDetail.id!==cid)return;host.innerHTML=g.length?`<div class="gallery-grid">${g.map((u,n)=>`<a class="gallery-item" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="이미지 ${n+1} 크게 보기"><img src="${esc(u)}" alt="${esc(c.name)} ${n+1}" loading="lazy"></a>`).join('')}</div>`:'<p class="gallery-empty">등록된 이미지가 없습니다.</p>'};
+      host.innerHTML='<p class="gallery-empty">불러오는 중…</p>';
+      folderGallery(c.name).then(f=>{const k=u=>{try{u=decodeURIComponent(u)}catch{}return u.replace(/^.*?images\//,'images/')},seen=new Set(),out=[];for(const u of [...(c.gallery||[]),...f]){const x=k(u);if(!seen.has(x)){seen.add(x);out.push(u)}}draw(out)});
+    }
     function renderDetailTab(){
       const {kind,id,tab}=currentDetail;const w=kind==='works'?workById(id):null;const c=kind==='characters'?charById(id):null;const item=w||c;if(!item)return;
       const root=$('#detail-content');
       if(tab==='OVERVIEW'){
-        root.innerHTML=`<div class="detail-index">[ FILE INFORMATION / 01 ]</div><h2>${w?'ABOUT THE WORK':'PERSONAL RECORD'}</h2><p>${esc(w?w.description:c.description)}</p>${w&&w.world?`<p>${esc(w.world)}</p>`:''}<div class="info-table"><div class="info-row"><span class="key">RECORD ID</span><span>${esc(item.number)}</span></div><div class="info-row"><span class="key">NAME / TITLE</span><span>${esc(w?w.title:c.name)}</span></div>${(w?w.genre:c.subtitle)?`<div class="info-row"><span class="key">${w?'CLASSIFICATION':'ROLE'}</span><span>${esc(w?w.genre:c.subtitle)}</span></div>`:''}${w&&w.releaseDate?`<div class="info-row"><span class="key">RELEASE</span><span>${esc(w.releaseDate)}</span></div>`:''}${w&&w.platforms.length?`<div class="info-row"><span class="key">PLATFORMS</span><span>${esc(w.platforms.map(p=>p.name).filter(Boolean).join(' · '))}</span></div>`:''}<div class="info-row"><span class="key">RELATED FILES</span><span>${w?data.characters.filter(x=>x.workId===id&&x.published).length:(workById(c.workId)?.title||'시리즈 / 준비 중')}</span></div></div>`;
+        root.innerHTML=`<div class="detail-index">[ FILE INFORMATION / 01 ]</div><h2>${w?'ABOUT THE WORK':'PERSONAL RECORD'}</h2><p>${esc(w?w.description:c.description)}</p>${w&&w.world?`<p>${esc(w.world)}</p>`:''}<div class="info-table">${w?`<div class="info-row"><span class="key">RECORD ID</span><span>${esc(item.number)}</span></div><div class="info-row"><span class="key">NAME / TITLE</span><span>${esc(w.title)}</span></div>`:''}${(w?w.genre:c.subtitle)?`<div class="info-row"><span class="key">${w?'CLASSIFICATION':'ROLE'}</span><span>${esc(w?w.genre:c.subtitle)}</span></div>`:''}${w&&w.releaseDate?`<div class="info-row"><span class="key">RELEASE</span><span>${esc(w.releaseDate)}</span></div>`:''}${w&&w.platforms.length?`<div class="info-row"><span class="key">PLATFORMS</span><span>${esc(w.platforms.map(p=>p.name).filter(Boolean).join(' · '))}</span></div>`:''}${w?`<div class="info-row"><span class="key">RELATED FILES</span><span>${data.characters.filter(x=>x.workId===id&&x.published).length}</span></div>`:''}</div>`;
       } else if(tab==='WORLD'){
         root.innerHTML=`<div class="detail-index">[ ${w?'WORLD INFORMATION':'IDENTITY PROFILE'} / 02 ]</div><h2>${w?'WORLD RECORD':'PROFILE NOTES'}</h2><p>${esc((w?w.world:c.detail)||'등록된 상세 설정이 없습니다.')}</p>`;
       } else if(tab==='LINKS'){
         const related=w?shownChars().filter(x=>x.workId===id):shownWorks().filter(x=>x.id===c.workId);
         root.innerHTML=`<div class="detail-index">[ LINKED RECORDS / 03 ]</div><h2>${w?'CHARACTER INDEX':'APPEARS IN'}</h2>${related.length?`<div class="linked-cards">${related.map(x=>`<a class="linked-card" href="#${w?'characters':'works'}/${esc(x.id)}"><span><strong>${esc(w?x.name:x.title)}</strong><small>${esc(w?x.roman:x.genre)}</small></span><span>↗</span></a>`).join('')}</div>`:'<p>아직 연결된 공개 작품 또는 캐릭터 기록이 없습니다.</p>'}`;
-      } else {
-        const draw=g=>{if(currentDetail.kind!==kind||currentDetail.id!==id||currentDetail.tab!=='ASSETS')return;root.innerHTML=`<div class="detail-index">[ ASSET GALLERY / 03 ]</div><h2>EMOTION ASSETS</h2>${g.length?`<div class="gallery-grid">${g.map((u,n)=>`<a class="gallery-item" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="이미지 ${n+1} 크게 보기"><img src="${esc(u)}" alt="${esc(c.name)} ${n+1}" loading="lazy"></a>`).join('')}</div>`:'<p>등록된 이미지가 없습니다.</p>'}`};
-        root.innerHTML='<div class="detail-index">[ ASSET GALLERY / 03 ]</div><h2>EMOTION ASSETS</h2><p>불러오는 중…</p>';
-        folderGallery(c.name).then(f=>{const k=u=>{try{u=decodeURIComponent(u)}catch{}return u.replace(/^.*?images\//,'images/')},seen=new Set(),out=[];for(const u of [...(c.gallery||[]),...f]){const x=k(u);if(!seen.has(x)){seen.add(x);out.push(u)}}draw(out)});
       }
     }
     function drawFilters(){
