@@ -845,6 +845,12 @@
       .feed-description{font-size:12px;margin-top:4px;line-height:1.6}
       .feed-file{font-size:10px}
     }
+
+    /* 홈 하단 업데이트 배너: 높이 축소 */
+    @media(min-width:761px){
+      .updates-teaser-inner{padding-top:30px;padding-bottom:30px;align-items:stretch}
+      .teaser-box{min-height:0;padding:16px 18px;gap:26px}
+    }
   </style>
 </head>
 <body>
@@ -911,7 +917,7 @@
       </section>
       <section class="updates-teaser" aria-label="최근 변경 및 예정 작업">
         <div class="updates-teaser-inner">
-          <div class="teaser-lead"><div class="smallcap text-red">[ INDEX 03 / SYSTEM ACTIVITY ]</div><h2 class="teaser-title">STILL<br>IN <span style="-webkit-text-stroke:1px #eee;color:transparent">MOTION.</span></h2><p class="teaser-copy">완성된 기록의 뒤편에서는 또 다른 이야기가 준비되고 있습니다. 변경 기록과 앞으로의 작업을 살펴보세요.</p><a class="section-next" href="#updates">OPEN UPDATE LOG ↗</a></div>
+          <div class="teaser-lead"><div class="smallcap text-red">[ INDEX 03 / SYSTEM ACTIVITY ]</div><h2 class="teaser-title">STILL<br>IN <span style="-webkit-text-stroke:1px #eee;color:transparent">MOTION.</span></h2></div>
           <a class="teaser-box hot" href="#updates"><span class="teaser-label"><i></i> LATEST CHANGE</span><strong id="teaser-update-title">불러오는 중</strong><small id="teaser-update-date">CHANGELOG / 001 →</small></a>
           <a class="teaser-box" id="teaser-roadmap" hidden href="#updates"><span class="teaser-label">◯ NEXT OPERATION</span><strong id="teaser-roadmap-title">다음 작업을 확인하세요</strong><small>VIEW ROADMAP ↗</small></a>
         </div>
