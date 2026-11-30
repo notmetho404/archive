@@ -311,9 +311,6 @@ content:
       - name: intro
         label: "소개"
         type: text
-      - name: platform
-        label: "활동 플랫폼"
-        type: string
       - name: contact
         label: "연락처 / 링크"
         type: string
@@ -321,8 +318,21 @@ content:
         label: "자세한 자기소개"
         type: text
       - name: links
-        label: "활동 페이지 링크 (https://...)"
-        type: string
+        label: "활동 페이지 링크 (프로필에 버튼으로 표시)"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: name
+            label: "버튼 이름 (예: 플레이툰)"
+            type: string
+            required: true
+          - name: url
+            label: "링크 (https://...)"
+            type: string
+            required: true
       - name: notice
         label: "안내 문구 (소개 페이지 NOTICE · 줄바꿈으로 여러 줄)"
         type: text

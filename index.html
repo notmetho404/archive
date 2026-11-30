@@ -862,6 +862,7 @@
     .profile-intro{font:16px/1.9 var(--ko);color:#cfcdce;margin:0 0 24px;white-space:pre-line;word-break:keep-all;max-width:640px}
     .profile-info .info-table{margin:0 0 24px;max-width:720px}
     .profile-info .info-row a{color:#eee;border-bottom:1px solid #777}.profile-info .info-row a:hover{color:var(--red);border-color:var(--red)}
+    .profile-links{margin:0 0 26px}
     .profile-bio{font:15px/2 var(--ko);color:#b7b7b9;white-space:pre-line;word-break:keep-all;max-width:720px;margin:0 0 24px}
     .profile-info .notice{max-width:720px;font-size:14px}
     @media(max-width:760px){.profile-wrap{padding:32px 20px 60px}.profile-grid{grid-template-columns:1fr}.profile-photo{max-width:260px}}
@@ -1174,16 +1175,15 @@
     function renderProfile(){
       const p=data.profile||{},root=$('#profile-root');if(!root)return;
       const img=safeImg(p.image);
-      const urls=String(p.links||'').split(/[\s,]+/).map(safeUrl).filter(Boolean);
+      const raw=Array.isArray(p.links)?p.links:String(p.links||'').split(/[\s,]+/).filter(Boolean).map(u=>({url:u}));
+      const btns=raw.map(x=>{const u=safeUrl(x&&x.url);return u?{n:(x.name||u.replace(/^https?:\/\//,'').replace(/\/$/,'')),u}:null}).filter(Boolean);
       const contact=String(p.contact||'').trim();
       const cu=safeUrl(contact);
       const rows=[
-        p.platform&&['PLATFORM',esc(p.platform)],
-        contact&&['CONTACT',cu?`<a href="${esc(cu)}" target="_blank" rel="noopener noreferrer">${esc(contact)}</a>`:esc(contact)],
-        urls.length&&['LINKS',urls.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\//,'').replace(/\/$/,''))} ↗</a>`).join('<br>')]
+        contact&&['CONTACT',cu?`<a href="${esc(cu)}" target="_blank" rel="noopener noreferrer">${esc(contact)}</a>`:esc(contact)]
       ].filter(Boolean);
       const notice=String(p.notice||'').split('\n').map(x=>x.trim()).filter(Boolean);
-      root.innerHTML=`<div class="profile-grid"><div class="profile-photo">${img?`<img src="${esc(img)}" alt="${esc(p.name||'프로필')}">`:`<span>${esc(String(p.name||'?').slice(0,1))}</span>`}</div><div class="profile-info"><div class="detail-index">[ CREATOR / PROFILE ] — ACCESS GRANTED</div><h1 class="profile-name">${esc(p.name||'PERSONAL CREATIVE ARCHIVE')}</h1>${p.intro?`<p class="profile-intro">${esc(p.intro)}</p>`:''}${rows.length?`<div class="info-table">${rows.map(([k,v])=>`<div class="info-row"><span class="key">${k}</span><span>${v}</span></div>`).join('')}</div>`:''}${p.bio?`<p class="profile-bio">${esc(p.bio)}</p>`:''}${notice.length?`<div class="notice">${notice.map(esc).join('<br>')}</div>`:''}</div></div>`;
+      root.innerHTML=`<div class="profile-grid"><div class="profile-photo">${img?`<img src="${esc(img)}" alt="${esc(p.name||'프로필')}">`:`<span>${esc(String(p.name||'?').slice(0,1))}</span>`}</div><div class="profile-info"><div class="detail-index">[ CREATOR / PROFILE ] — ACCESS GRANTED</div><h1 class="profile-name">${esc(p.name||'PERSONAL CREATIVE ARCHIVE')}</h1>${p.intro?`<p class="profile-intro">${esc(p.intro)}</p>`:''}${btns.length?`<div class="platform-links profile-links">${btns.map(b=>`<a class="action-solid" href="${esc(b.u)}" target="_blank" rel="noopener noreferrer">${esc(b.n)} <span>↗</span></a>`).join('')}</div>`:''}${rows.length?`<div class="info-table">${rows.map(([k,v])=>`<div class="info-row"><span class="key">${k}</span><span>${v}</span></div>`).join('')}</div>`:''}${p.bio?`<p class="profile-bio">${esc(p.bio)}</p>`:''}${notice.length?`<div class="notice">${notice.map(esc).join('<br>')}</div>`:''}</div></div>`;
     }
     function renderAll(){drawFilters();renderHome();renderWorkList();renderCharacterList();renderUpdates();renderProfile()}
     function route(){
