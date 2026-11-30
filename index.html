@@ -830,11 +830,20 @@
       .live-indicator{font-size:12px}
       .brand-text{font-size:16px}
       .top-index{font-size:13px}
-      .preview-info-kicker,.preview-info-detail,.preview-open-note,.preview-cover-empty .placeholder-label{font-size:10px}
-      .preview-info-en,.preview-open-btn,.preview-caption,.preview-data{font-size:11px}
-      .preview-info-copy{font-size:12px}
       .card-bottom h3{font-size:18px}
       .detail-tags span{padding:7px 11px}
+    }
+
+    /* 작품 상세 캐릭터 카드 높이 축소, 업데이트 로그 글씨·행 높이 축소 */
+    .linked-card{min-height:0;padding:13px 18px}
+    @media(min-width:761px){
+      .feed-row{padding:13px 12px;gap:14px}
+      .feed-row.featured{padding:16px 16px;min-height:0;margin-bottom:6px}
+      .feed-date{font-size:12px}
+      .feed-category{font-size:11px;padding:5px 9px}
+      .feed-title{font-size:clamp(15px,1.5vw,18px);line-height:1.4}
+      .feed-description{font-size:12px;margin-top:4px;line-height:1.6}
+      .feed-file{font-size:10px}
     }
   </style>
 </head>
