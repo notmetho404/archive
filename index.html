@@ -1089,7 +1089,7 @@
       const root=$('#detail-content');
       if(w){
         const rel=shownChars().filter(x=>x.workId===id);
-        root.innerHTML=`${w.description?`<p class="work-desc">${esc(w.description)}</p>`:''}<div class="detail-index">[ CHARACTERS ]</div>${rel.length?`<div class="linked-cards">${rel.map(x=>`<a class="linked-card" href="#characters/${esc(x.id)}"><span><strong>${esc(x.name)}</strong><small>${esc(x.subtitle||x.roman)}</small></span><span>↗</span></a>`).join('')}</div>`:'<p class="gallery-empty">아직 연결된 캐릭터가 없습니다.</p>'}`;
+        root.innerHTML=`${w.description?`<p class="work-desc">${esc(w.description)}</p>`:''}<div class="detail-index">[ CHARACTERS ]</div>${rel.length?`<div class="linked-cards">${rel.map(x=>`<a class="linked-card" href="#characters/${esc(x.id)}"><span><strong>${esc(x.name)}</strong>${x.subtitle?`<small>${esc(x.subtitle)}</small>`:''}</span><span>↗</span></a>`).join('')}</div>`:'<p class="gallery-empty">아직 연결된 캐릭터가 없습니다.</p>'}`;
         return;
       }
       if(tab==='OVERVIEW'){
