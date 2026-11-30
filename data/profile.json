@@ -1,5 +1,23 @@
 {
   "image": "/archive/images/3-10.png",
   "name": "무한리필부찌만",
-  "intro": "AI 채팅 제작자, 세계관과 캐릭터를 만들고 기록합니다."
+  "intro": "AI 채팅 제작자, 세계관과 캐릭터를 만들고 기록합니다.",
+  "links": [
+    {
+      "name": "플레이툰",
+      "url": "https://www.plaitoon.com/notmetho"
+    },
+    {
+      "name": "크랙",
+      "url": "https://share.crack.wrtn.ai/ee5vk8k"
+    },
+    {
+      "name": "X",
+      "url": "https://x.com/notmetho_1"
+    },
+    {
+      "name": "포스타입",
+      "url": "https://www.postype.com/@notmetho"
+    }
+  ]
 }
