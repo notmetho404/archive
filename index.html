@@ -800,6 +800,10 @@
     .char-info .detail-en{font-size:clamp(18px,2.1vw,30px);margin:0 0 14px}
     .char-links{margin:0 0 18px}
     .char-tags{margin:0 0 14px}
+    .work-screen .detail-sections{border-top:1px solid #666;padding-top:22px}
+    .work-screen .detail-content{padding-top:0}
+    .work-desc{margin:0 0 26px!important}
+    .work-screen .linked-cards{margin-top:14px}
     .char-info .detail-sections{flex:1;min-height:0;display:flex;flex-direction:column;border-top:1px solid #666}
     .char-info .detail-tab{min-height:42px;min-width:110px}
     .char-info .detail-content{flex:1;min-height:0;overflow-y:auto;padding:22px 18px 8px 0;scrollbar-width:thin;scrollbar-color:#555 transparent}
@@ -1014,7 +1018,7 @@
         const links=`<a href="#${kind}" class="action-outline">← BACK TO ${label}</a>`+(c?(wk?`<a class="action-solid" href="#works/${esc(c.workId)}">${esc(wk.title)} <span>↗</span></a>`:''):pl.map(([n,u])=>`<a class="action-solid" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)} <span>↗</span></a>`).join(''));
         const sub=w?(w.releaseDate?'RELEASE '+w.releaseDate:''):en;
         const tags=w?[...w.genres,...w.tags].filter(Boolean):[];
-        $('#detail-root').innerHTML=`<div class="char-screen${w?' work-screen':''}"><div class="detail-graphic char-photo" style="--accent:${esc(accent)}">${item.image?`<img class="detail-photo" src="${esc(item.image)}" alt="${esc(title)}">`:''}<span class="big-code">${esc(mark)}</span><span class="graphic-caption">ARCHIVE RECORD / ${esc(item.number)}<br>GRAPHIC PREVIEW</span><span class="graphic-bottom">${esc(en)}</span></div><div class="char-info"><div class="detail-index">[ ${label} / FILE ${esc(item.number)} ] — ACCESS GRANTED</div><h1 class="detail-title">${esc(title)}</h1>${sub?`<div class="detail-en">${esc(sub)}</div>`:''}${tags.length?`<div class="detail-tags char-tags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<div class="platform-links char-links">${links}</div><section class="detail-sections"><div class="detail-tablist" role="tablist" aria-label="파일 상세 항목"><button class="detail-tab active" data-detail-tab="OVERVIEW" role="tab" aria-selected="true">01 / OVERVIEW</button>${w?'<button class="detail-tab" data-detail-tab="LINKS" role="tab" aria-selected="false">02 / CHARACTERS</button>':'<button class="detail-tab" data-detail-tab="WORLD" role="tab" aria-selected="false">02 / PROFILE</button>'}</div><div class="detail-content" id="detail-content" role="tabpanel"></div></section></div></div>${c?`<section class="char-gallery" aria-label="갤러리"><div class="detail-index">[ ASSET GALLERY ]</div><h2>GALLERY</h2><div id="char-gallery-body"></div></section>`:''}`;
+        $('#detail-root').innerHTML=`<div class="char-screen${w?' work-screen':''}"><div class="detail-graphic char-photo" style="--accent:${esc(accent)}">${item.image?`<img class="detail-photo" src="${esc(item.image)}" alt="${esc(title)}">`:''}<span class="big-code">${esc(mark)}</span><span class="graphic-caption">ARCHIVE RECORD / ${esc(item.number)}<br>GRAPHIC PREVIEW</span><span class="graphic-bottom">${esc(en)}</span></div><div class="char-info"><div class="detail-index">[ ${label} / FILE ${esc(item.number)} ] — ACCESS GRANTED</div><h1 class="detail-title">${esc(title)}</h1>${sub?`<div class="detail-en">${esc(sub)}</div>`:''}${tags.length?`<div class="detail-tags char-tags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<div class="platform-links char-links">${links}</div><section class="detail-sections">${w?'':'<div class="detail-tablist" role="tablist" aria-label="파일 상세 항목"><button class="detail-tab active" data-detail-tab="OVERVIEW" role="tab" aria-selected="true">01 / OVERVIEW</button><button class="detail-tab" data-detail-tab="WORLD" role="tab" aria-selected="false">02 / PROFILE</button></div>'}<div class="detail-content" id="detail-content" role="tabpanel"></div></section></div></div>${c?`<section class="char-gallery" aria-label="갤러리"><div class="detail-index">[ ASSET GALLERY ]</div><h2>GALLERY</h2><div id="char-gallery-body"></div></section>`:''}`;
         $$('.detail-tab').forEach(btn=>btn.addEventListener('click',()=>{currentDetail.tab=btn.dataset.detailTab;$$('.detail-tab').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-selected',String(b===btn))});renderDetailTab()}));
         renderDetailTab();if(c)renderCharGallery(c);
         return;
@@ -1065,6 +1069,11 @@
     function renderDetailTab(){
       const {kind,id,tab}=currentDetail;const w=kind==='works'?workById(id):null;const c=kind==='characters'?charById(id):null;const item=w||c;if(!item)return;
       const root=$('#detail-content');
+      if(w){
+        const rel=shownChars().filter(x=>x.workId===id);
+        root.innerHTML=`${w.description?`<p class="work-desc">${esc(w.description)}</p>`:''}<div class="detail-index">[ CHARACTERS ]</div>${rel.length?`<div class="linked-cards">${rel.map(x=>`<a class="linked-card" href="#characters/${esc(x.id)}"><span><strong>${esc(x.name)}</strong><small>${esc(x.subtitle||x.roman)}</small></span><span>↗</span></a>`).join('')}</div>`:'<p class="gallery-empty">아직 연결된 캐릭터가 없습니다.</p>'}`;
+        return;
+      }
       if(tab==='OVERVIEW'){
         root.innerHTML=`<div class="detail-index">[ FILE INFORMATION / 01 ]</div><h2>${w?'ABOUT THE WORK':'PERSONAL RECORD'}</h2><p>${esc(w?w.description:c.description)}</p>${w&&w.world?`<p>${esc(w.world)}</p>`:''}<div class="info-table">${(w?w.genre:c.subtitle)?`<div class="info-row"><span class="key">${w?'CLASSIFICATION':'ROLE'}</span><span>${esc(w?w.genre:c.subtitle)}</span></div>`:''}${w&&w.releaseDate?`<div class="info-row"><span class="key">RELEASE</span><span>${esc(w.releaseDate)}</span></div>`:''}${w&&w.platforms.length?`<div class="info-row"><span class="key">PLATFORMS</span><span>${esc(w.platforms.map(p=>p.name).filter(Boolean).join(' · '))}</span></div>`:''}${w?`<div class="info-row"><span class="key">RELATED FILES</span><span>${data.characters.filter(x=>x.workId===id&&x.published).length}</span></div>`:''}</div>`;
       } else if(tab==='WORLD'){
