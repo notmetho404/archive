@@ -1,6 +1,23 @@
 {
   "items": [
     {
+      "title": "겨울은 발자국을 남기지 않는다",
+      "image": "/archive/images/2-1.png",
+      "genre": [
+        "현대판타지",
+        "로맨스"
+      ],
+      "category": "인외, 순애, 기억소거",
+      "description": "겨울이 오면 너를 만나러 갈게, 네가 나를 잊은 뒤에도",
+      "releaseDate": "2026.12.01",
+      "platforms": [
+        {
+          "name": "크랙 Safe",
+          "url": "https://share.crack.wrtn.ai/15la30n"
+        }
+      ]
+    },
+    {
       "title": "가이딩 됐고, 같이 잘래?",
       "image": "/archive/images/file-3.gif",
       "genre": [
