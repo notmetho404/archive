@@ -997,7 +997,7 @@
           workId:w?w.id:'',accent:w?w.accent:ACC[i%ACC.length],mark:String(x.title||'?').slice(0,1),published:true,image:safeImg(x.image),gallery:[]}});
       const gmap=new Map();for(const g of (listOf(raw.gallery)||[])){const k=String(g&&g.title||'').trim();if(!k)continue;const l=(Array.isArray(g.images)?g.images:(g.images?[g.images]:[])).map(safeImg).filter(Boolean);gmap.set(k,[...(gmap.get(k)||[]),...l])}
       chars.forEach(c=>{c.gallery=gmap.get(c.name)||[]});
-      const updates=(listOf(raw.updates)||[]).map((x,i)=>({id:'u-'+i,date:x.category||'',category:x.tag||'UPDATE',title:x.title||'',description:x.description||'',image:safeImg(x.image),file:'LOG / '+pad(i+1)}));
+      const updates=(listOf(raw.updates)||[]).map((x,i)=>({id:'u-'+i,date:String(x.category||'').trim().replace(/[./\s]+/g,'-').replace(/^(\d{4})-(\d{1,2})-(\d{1,2}).*$/,(m,y,mo,d)=>y+'-'+mo.padStart(2,'0')+'-'+d.padStart(2,'0')),category:x.tag||'UPDATE',title:x.title||'',description:x.description||'',image:safeImg(x.image)}));
       const roadmap=(listOf(raw.roadmap)||[]).map((x,i)=>({id:'r-'+i,status:x.status||'NEXT',title:x.title||'',description:x.description||'',code:'TASK / '+pad(i+1)}));
       return {works,characters:chars,updates,roadmap,profile:raw.profile&&typeof raw.profile==='object'?raw.profile:{}};
     }
@@ -1153,7 +1153,7 @@
     $('#menu-toggle').addEventListener('click',()=>{const nav=$('#nav');nav.classList.toggle('open');$('#menu-toggle').setAttribute('aria-expanded',String(nav.classList.contains('open')))});
     let updateFilter='ALL';
     function renderUpdates(){
-      const list=(data.updates||[]).filter(x=>x&&x.title&&x.date).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+      const list=(data.updates||[]).filter(x=>x&&x.title&&x.date).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map((x,i)=>({...x,file:'LOG / '+pad(i+1)}));
       const selected=list.filter(x=>updateFilter==='ALL'||x.category===updateFilter);
       $('#change-feed').innerHTML=selected.length?selected.map((u,i)=>`<article class="feed-row ${i===0&&updateFilter==='ALL'?'featured':''}"><time class="feed-date" datetime="${esc(u.date)}">${esc(u.date).replaceAll('-','.')}</time><span class="feed-category">${esc(u.category)}</span><div class="feed-title-block"><div class="feed-title">${esc(u.title)}</div><div class="feed-description">${esc(u.description)}</div></div><span class="feed-file">${esc(u.file||'FILE / LOG')}</span></article>`).join(''):'<div class="no-results" style="grid-column:1/-1">해당 항목의 변경 기록이 없습니다.</div>';
       const stages=[['IN PROGRESS','NOW'],['NEXT','NEXT UP'],['LATER','BACKLOG']];
