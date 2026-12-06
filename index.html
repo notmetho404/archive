@@ -879,6 +879,8 @@
     @media(min-width:761px){.detail-tags span{font-size:14px;padding:8px 14px}}
 
     /* 작품 상세 팝업 */
+    html{scrollbar-gutter:stable}
+    html:has(body.modal-open){overflow:hidden}
     body.modal-open{overflow:hidden}
     .work-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:24px}
     .work-modal[hidden]{display:none}
