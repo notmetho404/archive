@@ -880,8 +880,7 @@
 
     /* 작품 상세 팝업 */
     html{scrollbar-gutter:stable}
-    html:has(body.modal-open){overflow:hidden}
-    body.modal-open{overflow:hidden}
+    .wm-info,.wm-box{overscroll-behavior:contain}
     .work-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:24px}
     .work-modal[hidden]{display:none}
     .wm-backdrop{position:absolute;inset:0;background:#000000bd;backdrop-filter:blur(3px)}
@@ -1199,6 +1198,9 @@
     $('#preview-max').addEventListener('click',()=>{const p=$('#preview-window');p.classList.remove('is-minimized');p.classList.toggle('is-maxed')});
     $('#preview-close').addEventListener('click',()=>{$('#preview-wrap').classList.add('closed');$('#preview-window').hidden=true;$('#preview-window').classList.remove('is-maxed')});
     $('#preview-reopen').addEventListener('click',()=>{$('#preview-wrap').classList.remove('closed');$('#preview-window').hidden=false;$('#preview-window').classList.remove('is-minimized')});
+    $('#work-modal').addEventListener('wheel',e=>{if(!e.target.closest('.wm-box'))e.preventDefault()},{passive:false});
+    $('#work-modal').addEventListener('touchmove',e=>{if(!e.target.closest('.wm-box'))e.preventDefault()},{passive:false});
+    document.addEventListener('keydown',e=>{if(!$('#work-modal').hidden&&[' ','PageUp','PageDown','Home','End','ArrowUp','ArrowDown'].includes(e.key)&&!e.target.closest('.wm-info,.wm-box,input,textarea'))e.preventDefault()});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#preview-window').classList.remove('is-maxed');$('#nav').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false')}});
     $('#menu-toggle').addEventListener('click',()=>{const nav=$('#nav');nav.classList.toggle('open');$('#menu-toggle').setAttribute('aria-expanded',String(nav.classList.contains('open')))});
     let updateFilter='ALL';
@@ -1236,7 +1238,7 @@
       root.innerHTML=`<div class="profile-grid"><div class="profile-photo">${img?`<img src="${esc(img)}" alt="${esc(p.name||'프로필')}">`:`<span>${esc(String(p.name||'?').slice(0,1))}</span>`}</div><div class="profile-info"><div class="detail-index">[ CREATOR / PROFILE ] — ACCESS GRANTED</div><h1 class="profile-name">${esc(p.name||'PERSONAL CREATIVE ARCHIVE')}</h1>${p.intro?`<p class="profile-intro">${esc(p.intro)}</p>`:''}${btns.length?`<div class="platform-links profile-links">${btns.map(b=>`<a class="action-solid" href="${esc(b.u)}" target="_blank" rel="noopener noreferrer">${esc(b.n)} <span>↗</span></a>`).join('')}</div>`:''}${rows.length?`<div class="info-table">${rows.map(([k,v])=>`<div class="info-row"><span class="key">${k}</span><span>${v}</span></div>`).join('')}</div>`:''}${p.bio?`<p class="profile-bio">${esc(p.bio)}</p>`:''}${notice.length?`<div class="notice">${notice.map(esc).join('<br>')}</div>`:''}</div></div>`;
     }
     function renderAll(){drawFilters();renderHome();renderWorkList();renderCharacterList();renderUpdates();renderProfile()}
-    let prevHash=null;
+    let prevHash=null,fromModal=false;
     function renderWorkModal(id){
       const host=$('#work-modal'),w=workById(id);
       host.hidden=false;document.body.classList.add('modal-open');
@@ -1259,17 +1261,17 @@
       $('#nav').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false');
       if(isModal){
         if(prevHash===null){prevHash='#works';$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-works'))}
-        renderWorkModal(parts[1]);
+        fromModal=true;renderWorkModal(parts[1]);
         const w=workById(parts[1]);document.title=`${w?w.title:'WORKS'} / ARCHIVE.OS`;
         return;
       }
-      prevHash=location.hash||'#home';
+      const cur=location.hash||'#home',keepScroll=fromModal&&cur===prevHash;fromModal=false;prevHash=cur;
       $('#work-modal').hidden=true;$('#work-modal').innerHTML='';document.body.classList.remove('modal-open');
       $$('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${parts[1]&&['works','characters'].includes(base)?'detail':base}`));
       if(!$('.page.active')){$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-home'))}
       if(parts[1]&&['works','characters'].includes(base)){renderDetail(base,parts[1])}
       const label=base==='home'?'HOME':base==='works'?'WORKS':base==='characters'?'CHARACTERS':base==='updates'?'UPDATES':base==='profile'?'PROFILE':'ARCHIVE';document.title=`${label} / ARCHIVE.OS`;
-      window.scrollTo({top:0,behavior:'instant'});
+      if(!keepScroll)window.scrollTo({top:0,behavior:'instant'});
     }
     window.addEventListener('hashchange',route);loadPublishedData();
   })();
