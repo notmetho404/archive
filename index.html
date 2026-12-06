@@ -800,9 +800,16 @@
     .char-info .detail-en{font-size:clamp(18px,2.1vw,30px);margin:0 0 14px}
     .char-links{margin:0 0 18px}
     .char-tags{margin:0 0 14px}
+    @media(min-width:761px){
+      .work-screen{height:auto;max-height:none;min-height:calc(100vh - 150px)}
+      .work-screen .detail-graphic.char-photo{height:calc(100vh - 200px);max-height:830px;min-height:420px;align-self:start;position:sticky;top:20px}
+      .work-screen .detail-content{overflow:visible;flex:none}
+      .work-screen .detail-sections{flex:none}
+    }
     .work-screen .detail-sections{border-top:1px solid #666;padding-top:22px}
     .work-screen .detail-content{padding-top:0}
-    .work-desc{margin:0 0 26px!important}
+    .work-desc{margin:0 0 20px!important;color:#e6e4e2!important}
+    .work-story{margin:0 0 30px!important;white-space:pre-line;word-break:keep-all;color:#b9b8ba!important;line-height:2!important}
     .work-screen .linked-cards{margin-top:14px}
     .char-info .detail-sections{flex:1;min-height:0;display:flex;flex-direction:column;border-top:1px solid #666}
     .char-info .detail-tab{min-height:42px;min-width:110px}
@@ -1123,7 +1130,7 @@
       const root=$('#detail-content');
       if(w){
         const rel=shownChars().filter(x=>x.workId===id);
-        root.innerHTML=`${w.description?`<p class="work-desc">${esc(w.description)}</p>`:''}<div class="detail-index">[ CHARACTERS ]</div>${rel.length?`<div class="linked-cards">${rel.map(x=>`<a class="linked-card" href="#characters/${esc(x.id)}"><span><strong>${esc(x.name)}</strong>${x.subtitle?`<small>${esc(x.subtitle)}</small>`:''}</span><span>↗</span></a>`).join('')}</div>`:'<p class="gallery-empty">아직 연결된 캐릭터가 없습니다.</p>'}`;
+        root.innerHTML=`${w.description?`<p class="work-desc">${esc(w.description)}</p>`:''}${w.world?`<p class="work-story">${esc(w.world)}</p>`:''}<div class="detail-index">[ CHARACTERS ]</div>${rel.length?`<div class="linked-cards">${rel.map(x=>`<a class="linked-card" href="#characters/${esc(x.id)}"><span><strong>${esc(x.name)}</strong>${x.subtitle?`<small>${esc(x.subtitle)}</small>`:''}</span><span>↗</span></a>`).join('')}</div>`:'<p class="gallery-empty">아직 연결된 캐릭터가 없습니다.</p>'}`;
         return;
       }
       if(tab==='OVERVIEW'){
