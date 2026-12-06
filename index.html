@@ -813,7 +813,7 @@
     .work-screen .linked-cards{margin-top:14px}
     .char-info .detail-sections{flex:1;min-height:0;display:flex;flex-direction:column;border-top:1px solid #666}
     .char-info .detail-tab{min-height:42px;min-width:110px}
-    .char-info .detail-content{flex:1;min-height:0;overflow-y:auto;padding:22px 18px 8px 0;scrollbar-width:thin;scrollbar-color:#555 transparent}
+    .char-info .detail-content{flex:1;min-height:0;overflow-y:auto;padding:22px 18px 8px 0}
     .char-info .detail-content h2{font-size:clamp(22px,2.3vw,32px);margin:0 0 12px}
     .char-info .detail-content p{font-size:13px;line-height:1.9;max-width:none}
     .char-info .info-table{margin-top:14px}
@@ -890,7 +890,7 @@
     .wm-photo{position:relative;min-height:460px;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--accent,#c63) 55%,#111),#111113 75%);display:grid;place-items:center;overflow:hidden}
     .wm-photo span{font:900 90px var(--sans);color:#ffffff30}
     .wm-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
-    .wm-info{padding:34px 34px 30px;overflow-y:auto;min-width:0;scrollbar-width:thin;scrollbar-color:#555 transparent}
+    .wm-info{padding:34px 34px 30px;overflow-y:auto;min-width:0}
     .wm-info .detail-title{font-size:clamp(26px,3vw,42px);margin:10px 40px 8px 0;line-height:1.15;letter-spacing:-.07em}
     .wm-release{font:14px var(--mono);color:#c9c9cd;margin:0 0 16px}
     .wm-info .detail-tags{margin:0 0 16px}
@@ -905,6 +905,15 @@
       .wm-photo{min-height:0;height:230px}
       .wm-info{overflow:visible;padding:24px 20px 28px}
     }
+
+    /* 스크롤바: 어두운 트랙 + 얇은 각진 막대, 마우스를 올리면 레드 */
+    ::-webkit-scrollbar{width:11px;height:11px}
+    ::-webkit-scrollbar-track{background:#0b0b0c;border-left:1px solid #2a2a2c}
+    ::-webkit-scrollbar-thumb{background:#4a4a4e;border:2px solid #0b0b0c;min-height:40px}
+    ::-webkit-scrollbar-thumb:hover{background:var(--red)}
+    ::-webkit-scrollbar-thumb:active{background:#ff6a70}
+    ::-webkit-scrollbar-corner{background:#0b0b0c}
+    @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#58585c #0b0b0c}}
   </style>
 </head>
 <body>
