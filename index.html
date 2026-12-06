@@ -877,6 +877,32 @@
     /* 태그 가독성: 크게, 굵게, 밝게 */
     .detail-tags span{font:700 13px var(--ko);color:#f4f2f0;border-color:#a2a2a6;padding:7px 12px;letter-spacing:-.02em}
     @media(min-width:761px){.detail-tags span{font-size:14px;padding:8px 14px}}
+
+    /* 작품 상세 팝업 */
+    body.modal-open{overflow:hidden}
+    .work-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:24px}
+    .work-modal[hidden]{display:none}
+    .wm-backdrop{position:absolute;inset:0;background:#000000bd;backdrop-filter:blur(3px)}
+    .wm-box{position:relative;width:min(980px,100%);max-height:min(86vh,800px);display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);background:#111113;border:1px solid #858589;border-top:3px solid var(--red);box-shadow:0 30px 90px #000c;overflow:hidden}
+    .wm-box.wm-missing{display:block;max-width:480px}
+    .wm-photo{position:relative;min-height:460px;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--accent,#c63) 55%,#111),#111113 75%);display:grid;place-items:center;overflow:hidden}
+    .wm-photo span{font:900 90px var(--sans);color:#ffffff30}
+    .wm-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+    .wm-info{padding:34px 34px 30px;overflow-y:auto;min-width:0;scrollbar-width:thin;scrollbar-color:#555 transparent}
+    .wm-info .detail-title{font-size:clamp(26px,3vw,42px);margin:10px 40px 8px 0;line-height:1.15;letter-spacing:-.07em}
+    .wm-release{font:14px var(--mono);color:#c9c9cd;margin:0 0 16px}
+    .wm-info .detail-tags{margin:0 0 16px}
+    .wm-links{margin:0 0 20px}
+    .wm-desc{font:15px/1.9 var(--ko);color:#d6d4d2;margin:0 0 24px;white-space:pre-line;word-break:keep-all}
+    .wm-sub{margin-bottom:12px}
+    .wm-close{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border:1px solid #aaa;background:#111113;color:#fff;font:18px var(--sans);cursor:pointer}
+    .wm-close:hover{background:var(--red);border-color:var(--red)}
+    @media(max-width:760px){
+      .work-modal{padding:0;align-items:flex-end}
+      .wm-box{grid-template-columns:1fr;max-height:92vh;overflow-y:auto;width:100%}
+      .wm-photo{min-height:0;height:230px}
+      .wm-info{overflow:visible;padding:24px 20px 28px}
+    }
   </style>
 </head>
 <body>
@@ -979,6 +1005,8 @@
       <div class="top-index"><span>SYSTEM / PROFILE / 05</span><span>ACCESS LEVEL: PUBLIC / CREATOR RECORD</span></div>
       <section class="profile-wrap" id="profile-root"></section>
     </main>
+
+    <div class="work-modal" id="work-modal" role="dialog" aria-modal="true" aria-label="작품 상세" hidden></div>
 
     <main id="page-detail" class="page detail-page"><div class="detail-frame"><div class="detail-breadcrumb" id="detail-breadcrumb"></div><div id="detail-root"></div></div></main>
 
@@ -1197,13 +1225,38 @@
       root.innerHTML=`<div class="profile-grid"><div class="profile-photo">${img?`<img src="${esc(img)}" alt="${esc(p.name||'프로필')}">`:`<span>${esc(String(p.name||'?').slice(0,1))}</span>`}</div><div class="profile-info"><div class="detail-index">[ CREATOR / PROFILE ] — ACCESS GRANTED</div><h1 class="profile-name">${esc(p.name||'PERSONAL CREATIVE ARCHIVE')}</h1>${p.intro?`<p class="profile-intro">${esc(p.intro)}</p>`:''}${btns.length?`<div class="platform-links profile-links">${btns.map(b=>`<a class="action-solid" href="${esc(b.u)}" target="_blank" rel="noopener noreferrer">${esc(b.n)} <span>↗</span></a>`).join('')}</div>`:''}${rows.length?`<div class="info-table">${rows.map(([k,v])=>`<div class="info-row"><span class="key">${k}</span><span>${v}</span></div>`).join('')}</div>`:''}${p.bio?`<p class="profile-bio">${esc(p.bio)}</p>`:''}${notice.length?`<div class="notice">${notice.map(esc).join('<br>')}</div>`:''}</div></div>`;
     }
     function renderAll(){drawFilters();renderHome();renderWorkList();renderCharacterList();renderUpdates();renderProfile()}
+    let prevHash=null;
+    function renderWorkModal(id){
+      const host=$('#work-modal'),w=workById(id);
+      host.hidden=false;document.body.classList.add('modal-open');
+      if(!w||w.published!==true){host.innerHTML='<div class="wm-backdrop" data-close></div><div class="wm-box wm-missing"><button type="button" class="wm-close" data-close aria-label="닫기">✕</button><div class="wm-info"><div class="detail-index">[ FILE NOT FOUND ]</div><p>파일을 찾을 수 없습니다.</p></div></div>';return}
+      const pl=(w.platforms||[]).map(p=>[p&&p.name,safeUrl(p&&p.url)]).filter(p=>p[0]&&p[1]);
+      const h=safeUrl(w.homepage);if(h)pl.push([w.homepageLabel||'HOMEPAGE',h]);
+      const tags=[...(w.genres||[]),...(w.tags||[])].filter(Boolean);
+      const rel=shownChars().filter(x=>x.workId===id);
+      host.innerHTML=`<div class="wm-backdrop" data-close></div><div class="wm-box"><button type="button" class="wm-close" data-close aria-label="닫기">✕</button><div class="wm-photo" style="--accent:${esc(w.accent)}">${w.image?`<img src="${esc(w.image)}" alt="${esc(w.title)}">`:`<span>${esc(w.mark)}</span>`}</div><div class="wm-info"><div class="detail-index">[ WORKS / FILE ${esc(w.number)} ]</div><h2 class="detail-title">${esc(w.title)}</h2>${w.releaseDate?`<div class="wm-release">RELEASE ${esc(w.releaseDate)}</div>`:''}${tags.length?`<div class="detail-tags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${pl.length?`<div class="platform-links wm-links">${pl.map(([n,u])=>`<a class="action-solid" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)} <span>↗</span></a>`).join('')}</div>`:''}${w.description?`<p class="wm-desc">${esc(w.description)}</p>`:''}${rel.length?`<div class="detail-index wm-sub">[ CHARACTERS ]</div><div class="linked-cards">${rel.map(x=>`<a class="linked-card" href="#characters/${esc(x.id)}"><span><strong>${esc(x.name)}</strong>${x.subtitle?`<small>${esc(x.subtitle)}</small>`:''}</span><span>↗</span></a>`).join('')}</div>`:''}</div></div>`;
+      const box=host.querySelector('.wm-box');if(box)box.scrollTop=0;const inf=host.querySelector('.wm-info');if(inf)inf.scrollTop=0;
+      const cb=host.querySelector('.wm-close');if(cb)cb.focus({preventScroll:true});
+    }
+    function closeWorkModal(){location.hash=prevHash||'#works'}
+    $('#work-modal').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeWorkModal()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#work-modal').hidden){const lb=document.querySelector('.lightbox.open');if(!lb)closeWorkModal()}});
     function route(){
       const parts=decodeURIComponent(location.hash.slice(1)||'home').split('/');const base=parts[0];
+      const isModal=base==='works'&&parts[1];
+      $$('.main-nav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===base));
+      $('#nav').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false');
+      if(isModal){
+        if(prevHash===null){prevHash='#works';$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-works'))}
+        renderWorkModal(parts[1]);
+        const w=workById(parts[1]);document.title=`${w?w.title:'WORKS'} / ARCHIVE.OS`;
+        return;
+      }
+      prevHash=location.hash||'#home';
+      $('#work-modal').hidden=true;$('#work-modal').innerHTML='';document.body.classList.remove('modal-open');
       $$('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${parts[1]&&['works','characters'].includes(base)?'detail':base}`));
       if(!$('.page.active')){$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-home'))}
-      $$('.main-nav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===base));
       if(parts[1]&&['works','characters'].includes(base)){renderDetail(base,parts[1])}
-      $('#nav').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false');
       const label=base==='home'?'HOME':base==='works'?'WORKS':base==='characters'?'CHARACTERS':base==='updates'?'UPDATES':base==='profile'?'PROFILE':'ARCHIVE';document.title=`${label} / ARCHIVE.OS`;
       window.scrollTo({top:0,behavior:'instant'});
     }
