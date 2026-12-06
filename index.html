@@ -1238,7 +1238,7 @@
       root.innerHTML=`<div class="profile-grid"><div class="profile-photo">${img?`<img src="${esc(img)}" alt="${esc(p.name||'프로필')}">`:`<span>${esc(String(p.name||'?').slice(0,1))}</span>`}</div><div class="profile-info"><div class="detail-index">[ CREATOR / PROFILE ] — ACCESS GRANTED</div><h1 class="profile-name">${esc(p.name||'PERSONAL CREATIVE ARCHIVE')}</h1>${p.intro?`<p class="profile-intro">${esc(p.intro)}</p>`:''}${btns.length?`<div class="platform-links profile-links">${btns.map(b=>`<a class="action-solid" href="${esc(b.u)}" target="_blank" rel="noopener noreferrer">${esc(b.n)} <span>↗</span></a>`).join('')}</div>`:''}${rows.length?`<div class="info-table">${rows.map(([k,v])=>`<div class="info-row"><span class="key">${k}</span><span>${v}</span></div>`).join('')}</div>`:''}${p.bio?`<p class="profile-bio">${esc(p.bio)}</p>`:''}${notice.length?`<div class="notice">${notice.map(esc).join('<br>')}</div>`:''}</div></div>`;
     }
     function renderAll(){drawFilters();renderHome();renderWorkList();renderCharacterList();renderUpdates();renderProfile()}
-    let prevHash=null,fromModal=false;
+    let prevHash=null,fromModal=false;const modalOrigin={};
     function renderWorkModal(id){
       const host=$('#work-modal'),w=workById(id);
       host.hidden=false;document.body.classList.add('modal-open');
@@ -1260,7 +1260,11 @@
       $$('.main-nav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===base));
       $('#nav').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false');
       if(isModal){
-        if(prevHash===null){prevHash='#works';$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-works'))}
+        const key=location.hash,top=h=>h&&!decodeURIComponent(h).slice(1).includes('/');
+        let bg;if(prevHash===null)bg='#works';else if(top(prevHash)){bg=prevHash;modalOrigin[key]=bg}else bg=modalOrigin[key]||'#works';
+        const bb=decodeURIComponent(bg).slice(1).split('/')[0];
+        $$('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${bb}`));
+        prevHash=bg;
         fromModal=true;renderWorkModal(parts[1]);
         const w=workById(parts[1]);document.title=`${w?w.title:'WORKS'} / ARCHIVE.OS`;
         return;
