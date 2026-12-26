@@ -188,6 +188,16 @@ content:
             options:
               values:
                 # sync:characters (자동 생성 — 직접 고치지 마세요)
+                - value: "원승민"
+                  label: "원승민"
+                - value: "공유준"
+                  label: "공유준"
+                - value: "카네카타 아키하루"
+                  label: "카네카타 아키하루"
+                - value: "천도윤"
+                  label: "천도윤"
+                - value: "마로운"
+                  label: "마로운"
                 - value: "사한"
                   label: "사한"
                 - value: "백승하"
