@@ -126,9 +126,10 @@ content:
             type: string
             required: true
           - name: category
-            label: "소속 작품"
+            label: "소속 작품 (여러 개 선택 가능)"
             type: select
             options:
+              multiple: true
               values:
                 # sync:works (자동 생성 — 직접 고치지 마세요)
                 - value: "묵야 파견 센터"
