@@ -1040,10 +1040,11 @@
           accent:ACC[i%ACC.length],tone,mark:pad(i+1,2),published:true,code:`archive.open('file_${pad(i+1)}');`,
           image:safeImg(x.image),releaseDate:x.releaseDate||'',platforms:Array.isArray(x.platforms)?x.platforms:[],homepage:x.homepage||'',homepageLabel:x.homepageLabel||''}});
       const chars=withKeys(listOf(raw.characters)||[]).map((x,i)=>{
-        const w=works.find(w=>w.title===x.category);
+        const cats=(Array.isArray(x.category)?x.category:(x.category?[x.category]:[])).map(t=>String(t).trim()).filter(Boolean);
+        const wl=cats.map(t=>works.find(w=>w.title===t)).filter(Boolean);const w=wl[0];
         const detail=[x.detail,x.personality&&'[ 성격 ]\n'+x.personality,x.appearance&&'[ 외형 ]\n'+x.appearance].filter(Boolean).join('\n\n');
-        return {id:x._key,number:pad(i+1),name:x.title||'',roman:w?w.title:(x.category||''),subtitle:x.role||'',description:x.description||'',detail,
-          workId:w?w.id:'',accent:w?w.accent:ACC[i%ACC.length],mark:String(x.title||'?').slice(0,1),published:true,image:safeImg(x.image),gallery:[]}});
+        return {id:x._key,number:pad(i+1),name:x.title||'',roman:wl.length?wl.map(k=>k.title).join(' · '):cats.join(' · '),subtitle:x.role||'',description:x.description||'',detail,
+          workId:w?w.id:'',workIds:wl.map(k=>k.id),accent:w?w.accent:ACC[i%ACC.length],mark:String(x.title||'?').slice(0,1),published:true,image:safeImg(x.image),gallery:[]}});
       const gmap=new Map();for(const g of (listOf(raw.gallery)||[])){const k=String(g&&g.title||'').trim();if(!k)continue;const l=(Array.isArray(g.images)?g.images:(g.images?[g.images]:[])).map(safeImg).filter(Boolean);gmap.set(k,[...(gmap.get(k)||[]),...l])}
       chars.forEach(c=>{c.gallery=gmap.get(c.name)||[]});
       const updates=(listOf(raw.updates)||[]).map((x,i)=>({id:'u-'+i,date:String(x.category||'').trim().replace(/[./\s]+/g,'-').replace(/^(\d{4})-(\d{1,2})-(\d{1,2}).*$/,(m,y,mo,d)=>y+'-'+mo.padStart(2,'0')+'-'+d.padStart(2,'0')),category:x.tag||'UPDATE',title:x.title||'',description:x.description||'',image:safeImg(x.image)}));
@@ -1097,7 +1098,7 @@
     }
     function renderCharacterList(){
       const term=$('#character-search').value.trim().toLowerCase();
-      const arr=shownChars().filter(c=>(characterFilter==='ALL'||c.workId===characterFilter)&&[c.name,c.roman,c.subtitle,c.description].join(' ').toLowerCase().includes(term));
+      const arr=shownChars().filter(c=>(characterFilter==='ALL'||(c.workIds||[]).includes(characterFilter))&&[c.name,c.roman,c.subtitle,c.description].join(' ').toLowerCase().includes(term));
       $('#character-result-count').textContent=`${String(arr.length).padStart(2,'0')} PERSONNEL RECORD(S) FOUND`;
       $('#all-character-grid').innerHTML=arr.length?arr.map(charCard).join(''):'<div class="no-results">조건에 맞는 캐릭터가 없습니다.</div>';
     }
@@ -1113,10 +1114,10 @@
       const title=w?w.title:c.name;const en=w?w.en:c.roman;const accent=w?w.accent:c.accent;const mark=w?w.mark:c.mark;
       $('#detail-breadcrumb').innerHTML=`<a href="#home">HOME</a><span>/</span><a href="#${kind}">${label}</a><span>/</span><span>${esc(title)}</span>`;
       {
-        const wk=c?workById(c.workId):null;
+        const wks=c?(c.workIds||[]).map(workById).filter(Boolean):[];
         const pl=w?(w.platforms||[]).map(p=>[p&&p.name,safeUrl(p&&p.url)]).filter(p=>p[0]&&p[1]):[];
         if(w){const h=safeUrl(w.homepage);if(h)pl.push([w.homepageLabel||'HOMEPAGE',h])}
-        const links=`<a href="#${kind}" class="action-outline">← BACK TO ${label}</a>`+(c?(wk?`<a class="action-solid" href="#works/${esc(c.workId)}">${esc(wk.title)} <span>↗</span></a>`:''):pl.map(([n,u])=>`<a class="action-solid" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)} <span>↗</span></a>`).join(''));
+        const links=`<a href="#${kind}" class="action-outline">← BACK TO ${label}</a>`+(c?wks.map(wk=>`<a class="action-solid" href="#works/${esc(wk.id)}">${esc(wk.title)} <span>↗</span></a>`).join(''):pl.map(([n,u])=>`<a class="action-solid" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)} <span>↗</span></a>`).join(''));
         const sub=w?(w.releaseDate?'RELEASE '+w.releaseDate:''):en;
         const tags=w?[...w.genres,...w.tags].filter(Boolean):[];
         $('#detail-root').innerHTML=`<div class="char-screen${w?' work-screen':''}"><div class="detail-graphic char-photo" style="--accent:${esc(accent)}">${item.image?`<img class="detail-photo" src="${esc(item.image)}" alt="${esc(title)}">`:''}<span class="big-code">${esc(mark)}</span><span class="graphic-caption">ARCHIVE RECORD / ${esc(item.number)}<br>GRAPHIC PREVIEW</span><span class="graphic-bottom">${esc(en)}</span></div><div class="char-info"><div class="detail-index">[ ${label} / FILE ${esc(item.number)} ] — ACCESS GRANTED</div><h1 class="detail-title">${esc(title)}</h1>${sub?`<div class="detail-en">${esc(sub)}</div>`:''}${tags.length?`<div class="detail-tags char-tags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<div class="platform-links char-links">${links}</div><section class="detail-sections">${w?'':'<div class="detail-tablist" role="tablist" aria-label="파일 상세 항목"><button class="detail-tab active" data-detail-tab="OVERVIEW" role="tab" aria-selected="true">01 / OVERVIEW</button><button class="detail-tab" data-detail-tab="WORLD" role="tab" aria-selected="false">02 / PROFILE</button></div>'}<div class="detail-content" id="detail-content" role="tabpanel"></div></section></div></div>${c?`<section class="char-gallery" aria-label="갤러리"><div class="detail-index">[ ASSET GALLERY ]</div><h2>GALLERY</h2><div id="char-gallery-body"></div></section>`:''}`;
@@ -1171,23 +1172,23 @@
       const {kind,id,tab}=currentDetail;const w=kind==='works'?workById(id):null;const c=kind==='characters'?charById(id):null;const item=w||c;if(!item)return;
       const root=$('#detail-content');
       if(w){
-        const rel=shownChars().filter(x=>x.workId===id);
+        const rel=shownChars().filter(x=>(x.workIds||[]).includes(id));
         root.innerHTML=`${w.description?`<p class="work-desc">${esc(w.description)}</p>`:''}${w.world?`<p class="work-story">${esc(w.world)}</p>`:''}<div class="detail-index">[ CHARACTERS ]</div>${rel.length?`<div class="linked-cards">${rel.map(x=>`<a class="linked-card" href="#characters/${esc(x.id)}"><span><strong>${esc(x.name)}</strong>${x.subtitle?`<small>${esc(x.subtitle)}</small>`:''}</span><span>↗</span></a>`).join('')}</div>`:'<p class="gallery-empty">아직 연결된 캐릭터가 없습니다.</p>'}`;
         return;
       }
       if(tab==='OVERVIEW'){
-        root.innerHTML=`<div class="detail-index">[ FILE INFORMATION / 01 ]</div><h2>${w?'ABOUT THE WORK':'PERSONAL RECORD'}</h2><p>${esc(w?w.description:c.description)}</p>${w&&w.world?`<p>${esc(w.world)}</p>`:''}<div class="info-table">${(w?w.genre:c.subtitle)?`<div class="info-row"><span class="key">${w?'CLASSIFICATION':'ROLE'}</span><span>${esc(w?w.genre:c.subtitle)}</span></div>`:''}${w&&w.releaseDate?`<div class="info-row"><span class="key">RELEASE</span><span>${esc(w.releaseDate)}</span></div>`:''}${w&&w.platforms.length?`<div class="info-row"><span class="key">PLATFORMS</span><span>${esc(w.platforms.map(p=>p.name).filter(Boolean).join(' · '))}</span></div>`:''}${w?`<div class="info-row"><span class="key">RELATED FILES</span><span>${data.characters.filter(x=>x.workId===id&&x.published).length}</span></div>`:''}</div>`;
+        root.innerHTML=`<div class="detail-index">[ FILE INFORMATION / 01 ]</div><h2>${w?'ABOUT THE WORK':'PERSONAL RECORD'}</h2><p>${esc(w?w.description:c.description)}</p>${w&&w.world?`<p>${esc(w.world)}</p>`:''}<div class="info-table">${(w?w.genre:c.subtitle)?`<div class="info-row"><span class="key">${w?'CLASSIFICATION':'ROLE'}</span><span>${esc(w?w.genre:c.subtitle)}</span></div>`:''}${w&&w.releaseDate?`<div class="info-row"><span class="key">RELEASE</span><span>${esc(w.releaseDate)}</span></div>`:''}${w&&w.platforms.length?`<div class="info-row"><span class="key">PLATFORMS</span><span>${esc(w.platforms.map(p=>p.name).filter(Boolean).join(' · '))}</span></div>`:''}${w?`<div class="info-row"><span class="key">RELATED FILES</span><span>${data.characters.filter(x=>(x.workIds||[]).includes(id)&&x.published).length}</span></div>`:''}</div>`;
       } else if(tab==='WORLD'){
         root.innerHTML=`<div class="detail-index">[ ${w?'WORLD INFORMATION':'IDENTITY PROFILE'} / 02 ]</div><h2>${w?'WORLD RECORD':'PROFILE NOTES'}</h2><p>${esc((w?w.world:c.detail)||'등록된 상세 설정이 없습니다.')}</p>`;
       } else if(tab==='LINKS'){
-        const related=w?shownChars().filter(x=>x.workId===id):shownWorks().filter(x=>x.id===c.workId);
+        const related=w?shownChars().filter(x=>(x.workIds||[]).includes(id)):shownWorks().filter(x=>(c.workIds||[]).includes(x.id));
         root.innerHTML=`<div class="detail-index">[ LINKED RECORDS / 03 ]</div><h2>${w?'CHARACTER INDEX':'APPEARS IN'}</h2>${related.length?`<div class="linked-cards">${related.map(x=>`<a class="linked-card" href="#${w?'characters':'works'}/${esc(x.id)}"><span><strong>${esc(w?x.name:x.title)}</strong><small>${esc(w?x.roman:x.genre)}</small></span><span>↗</span></a>`).join('')}</div>`:'<p>아직 연결된 공개 작품 또는 캐릭터 기록이 없습니다.</p>'}`;
       }
     }
     function drawFilters(){
       const gs=[...new Set(shownWorks().map(w=>w.category))];
       $('#work-filters').innerHTML=['ALL',...gs].map(g=>`<button class="filter-btn ${workFilter===g?'selected':''}" data-filter="${esc(g)}">${esc(g)}</button>`).join('');
-      const ws=shownWorks().filter(w=>shownChars().some(c=>c.workId===w.id));
+      const ws=shownWorks().filter(w=>shownChars().some(c=>(c.workIds||[]).includes(w.id)));
       $('#character-filters').innerHTML=['ALL',...ws.map(w=>w.id)].map(id=>`<button class="filter-btn ${characterFilter===id?'selected':''}" data-filter="${esc(id)}">${id==='ALL'?'ALL':esc(workById(id).title)}</button>`).join('');
     }
     $('#work-filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;workFilter=b.dataset.filter;drawFilters();renderWorkList()});
@@ -1246,7 +1247,7 @@
       const pl=(w.platforms||[]).map(p=>[p&&p.name,safeUrl(p&&p.url)]).filter(p=>p[0]&&p[1]);
       const h=safeUrl(w.homepage);if(h)pl.push([w.homepageLabel||'HOMEPAGE',h]);
       const tags=[...(w.genres||[]),...(w.tags||[])].filter(Boolean);
-      const rel=shownChars().filter(x=>x.workId===id);
+      const rel=shownChars().filter(x=>(x.workIds||[]).includes(id));
       host.innerHTML=`<div class="wm-backdrop" data-close></div><div class="wm-box"><button type="button" class="wm-close" data-close aria-label="닫기">✕</button><div class="wm-photo" style="--accent:${esc(w.accent)}">${w.image?`<img src="${esc(w.image)}" alt="${esc(w.title)}">`:`<span>${esc(w.mark)}</span>`}</div><div class="wm-info"><div class="detail-index">[ WORKS / FILE ${esc(w.number)} ]</div><h2 class="detail-title">${esc(w.title)}</h2>${w.releaseDate?`<div class="wm-release">RELEASE ${esc(w.releaseDate)}</div>`:''}${tags.length?`<div class="detail-tags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${pl.length?`<div class="platform-links wm-links">${pl.map(([n,u])=>`<a class="action-solid" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)} <span>↗</span></a>`).join('')}</div>`:''}${w.description?`<p class="wm-desc">${esc(w.description)}</p>`:''}${rel.length?`<div class="detail-index wm-sub">[ CHARACTERS ]</div><div class="linked-cards">${rel.map(x=>`<a class="linked-card" href="#characters/${esc(x.id)}"><span><strong>${esc(x.name)}</strong>${x.subtitle?`<small>${esc(x.subtitle)}</small>`:''}</span><span>↗</span></a>`).join('')}</div>`:''}</div></div>`;
       const box=host.querySelector('.wm-box');if(box)box.scrollTop=0;const inf=host.querySelector('.wm-info');if(inf)inf.scrollTop=0;
       const cb=host.querySelector('.wm-close');if(cb)cb.focus({preventScroll:true});
