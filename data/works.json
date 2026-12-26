@@ -1,6 +1,25 @@
 {
   "items": [
     {
+      "title": "묵야 파견 센터",
+      "image": "/archive/images/file-4.gif",
+      "genre": [
+        "로맨스"
+      ],
+      "category": "스릴러, 느와르, 킬러, 범죄",
+      "releaseDate": "2026.12.26",
+      "platforms": [
+        {
+          "name": "플레이툰",
+          "url": "https://www.plaitoon.com/ko/share/character/3a849725-1892-44c5-838f-049a4432f79f"
+        },
+        {
+          "name": "크랙",
+          "url": "https://share.crack.wrtn.ai/phej0fp"
+        }
+      ]
+    },
+    {
       "title": "겨울은 발자국을 남기지 않는다",
       "image": "/archive/images/2-1.png",
       "genre": [
