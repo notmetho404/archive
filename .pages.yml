@@ -80,15 +80,25 @@ content:
                 type: string
                 required: true
           - name: homepage
-            label: "작품(캐릭터) 홈페이지 링크 (https://...)"
-            type: string
-            description: "넣으면 작품 상세 티켓에 홈페이지 버튼이 생겨요. 비워두면 안 보여요."
-          - name: homepageLabel
-            label: "홈페이지 버튼 문구 (비우면 '홈페이지')"
-            type: string
+            label: "🔗 홈페이지 버튼 (링크를 비워두면 안 보여요)"
+            type: object
+            fields:
+              - name: label
+                label: "버튼 문구 (비우면 '홈페이지')"
+                type: string
+              - name: url
+                label: "링크 (https://...)"
+                type: string
           - name: themeSong
-            label: "테마곡 유튜브 링크 (https://...) — 비워두면 안 보여요"
-            type: string
+            label: "🎵 테마곡 (링크를 비워두면 안 보여요)"
+            type: object
+            fields:
+              - name: title
+                label: "테마곡 제목 (비우면 '테마곡')"
+                type: string
+              - name: url
+                label: "유튜브 링크 (https://...)"
+                type: string
           - name: detail
             label: "작품 상세 소개 (줄바꿈 가능)"
             type: text
@@ -156,8 +166,15 @@ content:
             label: "캐릭터 이미지 (832x1216)"
             type: image
           - name: themeSong
-            label: "테마곡 유튜브 링크 (https://...) — 비워두면 안 보여요"
-            type: string
+            label: "🎵 테마곡 (링크를 비워두면 안 보여요)"
+            type: object
+            fields:
+              - name: title
+                label: "테마곡 제목 (비우면 '테마곡')"
+                type: string
+              - name: url
+                label: "유튜브 링크 (https://...)"
+                type: string
           - name: description
             label: "캐릭터 소개"
             type: text
