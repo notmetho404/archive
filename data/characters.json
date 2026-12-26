@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "title": "원승민",
+      "category": [
+        "묵야 파견 센터"
+      ],
+      "image": "/archive/images/2-2.png"
+    },
+    {
+      "title": "공유준",
+      "category": [
+        "묵야 파견 센터"
+      ],
+      "image": "/archive/images/3-1.png"
+    },
+    {
+      "title": "카네카타 아키하루",
+      "category": [
+        "묵야 파견 센터"
+      ],
+      "image": "/archive/images/4-1.png"
+    },
+    {
+      "title": "천도윤",
+      "category": [
+        "묵야 파견 센터"
+      ],
+      "image": "/archive/images/5-1.png"
+    },
+    {
+      "title": "마로운",
+      "category": [
+        "묵야 파견 센터"
+      ],
+      "image": "/archive/images/6-1.png"
+    },
+    {
       "title": "사한",
       "category": [
         "겨울은 발자국을 남기지 않는다",
