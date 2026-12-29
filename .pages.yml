@@ -165,6 +165,10 @@ content:
           - name: image
             label: "캐릭터 이미지 (832x1216)"
             type: image
+          - name: extraImages
+            label: "추가 프로필 사진 (선택 · 작품이 여러 개일 때 등 · 넣으면 상세 페이지에서 좌우 버튼으로 넘겨봐요, 832x1216)"
+            type: image
+            list: true
           - name: themeSong
             label: "🎵 테마곡 (링크를 비워두면 안 보여요)"
             type: object
