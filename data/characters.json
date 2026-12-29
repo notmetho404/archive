@@ -41,7 +41,10 @@
         "겨울은 발자국을 남기지 않는다",
         "묵야 파견 센터"
       ],
-      "image": "/archive/images/file.png"
+      "image": "/archive/images/file.png",
+      "extraImages": [
+        "/archive/images/1-1.png"
+      ]
     },
     {
       "title": "백승하",
