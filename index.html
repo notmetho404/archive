@@ -1050,14 +1050,14 @@
         const genres=splitTags(x.genre),tags=splitTags(x.category),tone=TONES[i%3];
         return {id:x._key,number:pad(i+1),title:x.title||'',en:x.title||'',category:genres[0]||'ETC',genres,tags,
           genre:[...genres,...tags].join(' · '),description:x.description||'',world:x.detail||'',
-          accent:ACC[i%ACC.length],tone,mark:pad(i+1,2),published:true,code:`archive.open('file_${pad(i+1)}');`,
+          accent:ACC[i%ACC.length],tone,mark:pad(i+1,2),published:!x.hidden,code:`archive.open('file_${pad(i+1)}');`,
           image:safeImg(x.image),releaseDate:x.releaseDate||'',platforms:Array.isArray(x.platforms)?x.platforms:[],homepage:hpOf(x).url,homepageLabel:hpOf(x).label,themeSong:tsOf(x).url,themeTitle:tsOf(x).title}});
       const chars=withKeys(listOf(raw.characters)||[]).map((x,i)=>{
         const cats=(Array.isArray(x.category)?x.category:(x.category?[x.category]:[])).map(t=>String(t).trim()).filter(Boolean);
-        const wl=cats.map(t=>works.find(w=>w.title===t)).filter(Boolean);const w=wl[0];
+        const wlAll=cats.map(t=>works.find(w=>w.title===t)).filter(Boolean);const wl=wlAll.filter(k=>k.published);const w=wl[0];
         const detail=[x.detail,x.personality&&'[ 성격 ]\n'+x.personality,x.appearance&&'[ 외형 ]\n'+x.appearance].filter(Boolean).join('\n\n');
-        return {id:x._key,number:pad(i+1),name:x.title||'',roman:wl.length?wl.map(k=>k.title).join(' · '):cats.join(' · '),subtitle:x.role||'',description:x.description||'',detail,
-          workId:w?w.id:'',workIds:wl.map(k=>k.id),accent:w?w.accent:ACC[i%ACC.length],mark:String(x.title||'?').slice(0,1),published:true,image:safeImg(x.image),photos:[safeImg(x.image),...(Array.isArray(x.extraImages)?x.extraImages:(x.extraImages?[x.extraImages]:[])).map(safeImg)].filter(Boolean),themeSong:tsOf(x).url,themeTitle:tsOf(x).title,gallery:[]}});
+        return {id:x._key,number:pad(i+1),name:x.title||'',roman:wlAll.length?wl.map(k=>k.title).join(' · '):cats.join(' · '),subtitle:x.role||'',description:x.description||'',detail,
+          workId:w?w.id:'',workIds:wl.map(k=>k.id),accent:w?w.accent:ACC[i%ACC.length],mark:String(x.title||'?').slice(0,1),published:!x.hidden,image:safeImg(x.image),photos:[safeImg(x.image),...(Array.isArray(x.extraImages)?x.extraImages:(x.extraImages?[x.extraImages]:[])).map(safeImg)].filter(Boolean),themeSong:tsOf(x).url,themeTitle:tsOf(x).title,gallery:[]}});
       const gmap=new Map();for(const g of (listOf(raw.gallery)||[])){const k=String(g&&g.title||'').trim();if(!k)continue;const l=(Array.isArray(g.images)?g.images:(g.images?[g.images]:[])).map(safeImg).filter(Boolean);gmap.set(k,[...(gmap.get(k)||[]),...l])}
       chars.forEach(c=>{c.gallery=gmap.get(c.name)||[]});
       const updates=(listOf(raw.updates)||[]).map((x,i)=>({id:'u-'+i,date:String(x.category||'').trim().replace(/[./\s]+/g,'-').replace(/^(\d{4})-(\d{1,2})-(\d{1,2}).*$/,(m,y,mo,d)=>y+'-'+mo.padStart(2,'0')+'-'+d.padStart(2,'0')),category:x.tag||'UPDATE',title:x.title||'',description:x.description||'',image:safeImg(x.image)}));
@@ -1127,7 +1127,7 @@
       const title=w?w.title:c.name;const en=w?w.en:c.roman;const accent=w?w.accent:c.accent;const mark=w?w.mark:c.mark;
       $('#detail-breadcrumb').innerHTML=`<a href="#home">HOME</a><span>/</span><a href="#${kind}">${label}</a><span>/</span><span>${esc(title)}</span>`;
       {
-        const wks=c?(c.workIds||[]).map(workById).filter(Boolean):[];
+        const wks=c?(c.workIds||[]).map(workById).filter(k=>k&&k.published):[];
         const pl=w?(w.platforms||[]).map(p=>[p&&p.name,safeUrl(p&&p.url)]).filter(p=>p[0]&&p[1]):[];
         if(w){const h=safeUrl(w.homepage);if(h)pl.push([w.homepageLabel||'HOMEPAGE',h])}
         const links=`<a href="#${kind}" class="action-outline">← BACK TO ${label}</a>`+(c?wks.map(wk=>`<a class="action-solid" href="#works/${esc(wk.id)}">${esc(wk.title)} <span>↗</span></a>`).join('')+(c.themeSong?`<a class="action-solid action-theme" href="${esc(c.themeSong)}" target="_blank" rel="noopener noreferrer">▶ ${esc(c.themeTitle||'테마곡')} <span>↗</span></a>`:''):pl.map(([n,u])=>`<a class="action-solid" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)} <span>↗</span></a>`).join(''));
