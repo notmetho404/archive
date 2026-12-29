@@ -1,14 +1,14 @@
 {
   "image": "/archive/images/file-2.png",
   "name": "무한리필부찌만",
-  "intro": "AI 채팅 제작 / 백업 아카이브",
+  "intro": "AI 채팅 제작 / 백업 아카이브 / 플툰 주력",
   "links": [
     {
-      "name": "플레이툰",
+      "name": "Plaitoon",
       "url": "https://www.plaitoon.com/notmetho"
     },
     {
-      "name": "크랙",
+      "name": "Crack",
       "url": "https://share.crack.wrtn.ai/ee5vk8k"
     },
     {
@@ -16,8 +16,12 @@
       "url": "https://x.com/notmetho_1"
     },
     {
-      "name": "포스타입",
+      "name": "Postype",
       "url": "https://www.postype.com/@notmetho"
+    },
+    {
+      "name": "Youtube",
+      "url": "www.youtube.com/@notmetho404"
     }
   ]
 }
