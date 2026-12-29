@@ -2,6 +2,7 @@
   "items": [
     {
       "title": "묵야 파견 센터",
+      "hidden": false,
       "image": "/archive/images/file-5.gif",
       "genre": [
         "로맨스"
@@ -22,6 +23,7 @@
     },
     {
       "title": "겨울은 발자국을 남기지 않는다",
+      "hidden": false,
       "image": "/archive/images/2-1.png",
       "genre": [
         "현대판타지",
@@ -39,6 +41,7 @@
     },
     {
       "title": "가이딩 됐고, 같이 잘래?",
+      "hidden": false,
       "image": "/archive/images/file-3.gif",
       "genre": [
         "현대판타지",
@@ -68,6 +71,7 @@
     },
     {
       "title": "건전한 색욕 생활",
+      "hidden": false,
       "image": "/archive/images/file-1.gif",
       "genre": [
         "현대판타지",
@@ -97,6 +101,7 @@
     },
     {
       "title": "용사님, 토벌은 다음에!",
+      "hidden": false,
       "image": "/archive/images/v2.png",
       "genre": [
         "로판"
@@ -121,6 +126,7 @@
     },
     {
       "title": "FALSE HALO : 일그러진 영웅",
+      "hidden": false,
       "image": "/archive/images/ezgifcom-optimize.gif",
       "genre": [
         "근미래"
@@ -145,6 +151,7 @@
     },
     {
       "title": "피트 월 : NORTHSTAR",
+      "hidden": true,
       "image": "/archive/images/pitwall.gif",
       "genre": [
         "현대"
@@ -168,6 +175,7 @@
     },
     {
       "title": "11월에는 신광재를 조심하세요",
+      "hidden": false,
       "image": "/archive/images/file-2.gif",
       "genre": [
         "현대",
