@@ -2,6 +2,7 @@
   "items": [
     {
       "title": "원승민",
+      "hidden": false,
       "category": [
         "묵야 파견 센터"
       ],
@@ -9,6 +10,7 @@
     },
     {
       "title": "공유준",
+      "hidden": false,
       "category": [
         "묵야 파견 센터"
       ],
@@ -16,6 +18,7 @@
     },
     {
       "title": "카네카타 아키하루",
+      "hidden": false,
       "category": [
         "묵야 파견 센터"
       ],
@@ -23,6 +26,7 @@
     },
     {
       "title": "천도윤",
+      "hidden": false,
       "category": [
         "묵야 파견 센터"
       ],
@@ -30,6 +34,7 @@
     },
     {
       "title": "마로운",
+      "hidden": false,
       "category": [
         "묵야 파견 센터"
       ],
@@ -37,6 +42,7 @@
     },
     {
       "title": "사한",
+      "hidden": false,
       "category": [
         "겨울은 발자국을 남기지 않는다",
         "묵야 파견 센터"
@@ -48,6 +54,7 @@
     },
     {
       "title": "백승하",
+      "hidden": false,
       "category": [
         "가이딩 됐고, 같이 잘래?"
       ],
@@ -55,6 +62,7 @@
     },
     {
       "title": "서 건",
+      "hidden": false,
       "category": [
         "건전한 색욕 생활"
       ],
@@ -62,6 +70,7 @@
     },
     {
       "title": "아우렌",
+      "hidden": false,
       "category": [
         "용사님, 토벌은 다음에!"
       ],
@@ -70,6 +79,7 @@
     },
     {
       "title": "호커스",
+      "hidden": false,
       "category": [
         "FALSE HALO : 일그러진 영웅"
       ],
@@ -78,6 +88,7 @@
     },
     {
       "title": "아틀라스",
+      "hidden": false,
       "category": [
         "FALSE HALO : 일그러진 영웅"
       ],
@@ -86,6 +97,7 @@
     },
     {
       "title": "알케미",
+      "hidden": false,
       "category": [
         "FALSE HALO : 일그러진 영웅"
       ],
@@ -94,6 +106,7 @@
     },
     {
       "title": "아르카디아",
+      "hidden": false,
       "category": [
         "FALSE HALO : 일그러진 영웅"
       ],
@@ -102,6 +115,7 @@
     },
     {
       "title": "루인",
+      "hidden": false,
       "category": [
         "FALSE HALO : 일그러진 영웅"
       ],
@@ -110,6 +124,7 @@
     },
     {
       "title": "레조낭스",
+      "hidden": false,
       "category": [
         "FALSE HALO : 일그러진 영웅"
       ],
@@ -118,6 +133,7 @@
     },
     {
       "title": "데리브",
+      "hidden": false,
       "category": [
         "FALSE HALO : 일그러진 영웅"
       ],
@@ -126,6 +142,7 @@
     },
     {
       "title": "에레보스",
+      "hidden": false,
       "category": [
         "FALSE HALO : 일그러진 영웅"
       ],
@@ -134,6 +151,7 @@
     },
     {
       "title": "엘리아스 뉘스트룀",
+      "hidden": true,
       "category": [
         "피트 월 : NORTHSTAR"
       ],
@@ -141,6 +159,7 @@
     },
     {
       "title": "요나스 켈러",
+      "hidden": true,
       "category": [
         "피트 월 : NORTHSTAR"
       ],
@@ -148,6 +167,7 @@
     },
     {
       "title": "레오 마르샹",
+      "hidden": true,
       "category": [
         "피트 월 : NORTHSTAR"
       ],
@@ -155,6 +175,7 @@
     },
     {
       "title": "핀 오코너",
+      "hidden": true,
       "category": [
         "피트 월 : NORTHSTAR"
       ],
@@ -162,6 +183,7 @@
     },
     {
       "title": "다비데 콘티",
+      "hidden": true,
       "category": [
         "피트 월 : NORTHSTAR"
       ],
@@ -169,6 +191,7 @@
     },
     {
       "title": "신광재",
+      "hidden": false,
       "category": [
         "11월에는 신광재를 조심하세요"
       ],
