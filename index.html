@@ -1037,7 +1037,7 @@
     const safeImg=u=>{u=String(u||'').trim();return /^(\/|\.\/|https?:\/\/|images\/)/.test(u)?u:''};
     const hpOf=x=>{const h=x.homepage;return h&&typeof h==='object'?{url:h.url||'',label:h.label||''}:{url:h||'',label:x.homepageLabel||''}};
     const tsOf=x=>{const t=x.themeSong;return t&&typeof t==='object'?{url:safeUrl(t.url),title:t.title||''}:{url:safeUrl(t),title:''}};
-    const safeUrl=u=>{try{const x=new URL(u);return ['https:','http:'].includes(x.protocol)?x.href:''}catch{return ''}};
+    const safeUrl=u=>{try{u=String(u||'').trim();if(u&&!/^[a-z][a-z0-9+.-]*:/i.test(u)&&/^[\w-]+(\.[\w-]+)+/.test(u))u='https://'+u;const x=new URL(u);return ['https:','http:'].includes(x.protocol)?x.href:''}catch{return ''}};
     function adapt(raw){
       const works=withKeys(listOf(raw.works)||[]).map((x,i)=>{
         const genres=splitTags(x.genre),tags=splitTags(x.category),tone=TONES[i%3];
