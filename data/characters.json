@@ -83,7 +83,7 @@
       "category": [
         "FALSE HALO : 일그러진 영웅"
       ],
-      "image": "/archive/images/7.png",
+      "image": "/archive/images/2-3.png",
       "description": "카시안 베일"
     },
     {
@@ -195,7 +195,11 @@
       "category": [
         "11월에는 신광재를 조심하세요"
       ],
-      "image": "/archive/images/1.png",
+      "image": "/archive/images/1-2.png",
+      "themeSong": {
+        "title": "お静かに",
+        "url": "https://youtu.be/FNrA-AzDsEU?si=hKZ0BB1_IinYwcsJ"
+      },
       "description": "청림건설 · 실장"
     }
   ]
