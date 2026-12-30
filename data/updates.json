@@ -2,52 +2,62 @@
   "items": [
     {
       "title": "묵야 파견 센터",
+      "hidden": false,
       "tag": "신작",
       "category": "2026-12-26"
     },
     {
       "title": "용사님, 토벌은 다음에!",
+      "hidden": false,
       "tag": "업데이트",
       "category": "2026-12-04",
       "description": "프롬프트 리뉴얼·에셋 추가"
     },
     {
       "title": "겨울은 발자국을 남기지 않는다",
+      "hidden": false,
       "tag": "신작",
       "category": "2026-12-01"
     },
     {
       "title": "가이딩은 됐고, 같이 잘래?",
+      "hidden": false,
       "tag": "신작",
       "category": "2026.11.19"
     },
     {
       "title": "건전한 색욕 생활",
+      "hidden": false,
       "tag": "신작",
       "category": "2026-11-11"
     },
     {
       "title": "용사님, 토벌은 다음에!",
+      "hidden": false,
       "tag": "신작",
       "category": "2026-10-29"
     },
     {
       "title": "FALSE HALO：일그러진 영웅",
+      "hidden": false,
       "tag": "신작",
       "category": "2026-10-21"
     },
     {
       "title": "아카이브 오픈",
+      "hidden": false,
       "tag": "공지",
       "category": "2026-10-18"
     },
     {
       "title": "피트 월 : NORTHSTAR",
+      "hidden": true,
       "tag": "신작",
       "category": "2026-10-04"
     },
     {
       "title": "11월에는 신광재를 조심하세요",
+      "hidden": false,
       "tag": "신작",
       "category": "2026-09-12"
     }
