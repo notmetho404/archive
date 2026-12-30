@@ -292,6 +292,10 @@ content:
             label: "업데이트 제목"
             type: string
             required: true
+          - name: hidden
+            label: "👁 사이트에서 숨기기 (켜면 업데이트 목록에서 안 보여요. 기록은 그대로 남아요)"
+            type: boolean
+            default: false
           - name: tag
             label: "태그 (제목 앞에 표시)"
             type: select
